@@ -1,1682 +1,738 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Quick Qs 🐾</title>
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#eee8ff">
-<title>Her Universe ♡</title>
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#dceeff">
+<title>Hey You 💙</title>
 
 <style>
+@import url('https://fonts.googleapis.com/css2?family=Permanent+Marker&family=DM+Sans:wght@400;500;600;700;800&family=Caveat:wght@600;700&display=swap');
+
 :root {
-  --bg: #f8f6ff;
-  --purple: #a28ad9;
-  --dark: #44345f;
-  --deep: #342644;
-  --light: #eee8ff;
-  --muted: #93889f;
-  --white: #fff;
-  --shadow: 0 20px 65px rgba(75,52,112,.10);
+    --blue: #388be8;
+    --dark: #174b82;
+    --light: #e9f4ff;
+    --white: #ffffff;
 }
 
 * {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
 }
-
-html { scroll-behavior: smooth; }
 
 body {
-  font-family: 'DM Sans', sans-serif;
-  background: var(--bg);
-  color: var(--deep);
-  overflow-x: hidden;
+    min-height: 100vh;
+    min-height: 100dvh;
+    overflow-x: hidden;
+    font-family: 'DM Sans', sans-serif;
+    color: var(--dark);
+    background:
+        radial-gradient(circle at 10% 15%, #b9dcff 0%, transparent 35%),
+        radial-gradient(circle at 90% 85%, #a8d1ff 0%, transparent 35%),
+        linear-gradient(135deg, #f8fbff, #dceeff, #c6e1ff);
 }
 
-button { font: inherit; cursor: pointer; border: none; }
+/* BACKGROUND DECORATIONS */
 
-button:focus-visible {
-  outline: 3px solid var(--purple);
-  outline-offset: 4px;
+.blob {
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(55px);
+    opacity: .55;
+    pointer-events: none;
+    animation: float 8s ease-in-out infinite alternate;
 }
 
-img { max-width: 100%; }
-
-.serif { font-family: 'Playfair Display', serif; }
-
-::selection {
-  background: #d9c9ff;
-  color: #342644;
+.blob.one {
+    width: 220px;
+    height: 220px;
+    background: #75b7ff;
+    top: 5%;
+    left: -80px;
 }
 
-/* AMBIENT BACKGROUND */
-
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: -2;
-  background:
-    radial-gradient(circle at 10% 10%, #e5d8ff, transparent 35%),
-    radial-gradient(circle at 90% 70%, #eee3ff, transparent 35%),
-    #faf8ff;
+.blob.two {
+    width: 250px;
+    height: 250px;
+    background: #9bcaff;
+    bottom: 0;
+    right: -90px;
+    animation-delay: 2s;
 }
 
-.glow {
-  position: fixed;
-  width: 350px;
-  height: 350px;
-  background: #c3a6ff;
-  filter: blur(110px);
-  opacity: .16;
-  border-radius: 50%;
-  z-index: -1;
-  pointer-events: none;
+@keyframes float {
+    to { transform: translateY(35px) translateX(15px); }
 }
 
-.glow.one { top: 10%; left: -200px; }
-.glow.two { bottom: 0; right: -200px; }
+.doodle {
+    position: fixed;
+    font-size: 25px;
+    opacity: .45;
+    animation: bob 4s ease-in-out infinite alternate;
+    pointer-events: none;
+}
 
-/* INTRO SCREEN */
+.d1 { top: 12%; right: 10%; }
+.d2 { bottom: 15%; left: 7%; animation-delay: 1s; }
+.d3 { top: 55%; right: 5%; animation-delay: 2s; }
+
+@keyframes bob {
+    to { transform: rotate(20deg) translateY(-15px); }
+}
+
+/* GENERAL */
+
+.screen {
+    min-height: 100vh;
+    min-height: 100dvh;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 25px 17px;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* OPENING SCREEN */
 
 .intro {
-  position: fixed;
-  inset: 0;
-  z-index: 1000;
-  display: grid;
-  place-items: center;
-  padding: 25px;
-  text-align: center;
-  background:
-    radial-gradient(circle at 20% 20%, #e5d7ff, transparent 45%),
-    radial-gradient(circle at 80% 80%, #d9c8ff, transparent 45%),
-    linear-gradient(135deg,#f8f5ff,#e9dfff);
-  transition: opacity 1s ease, visibility 1s ease;
+    text-align: center;
+    width: 100%;
+    max-width: 490px;
+    animation: entrance 1s ease;
 }
 
-.intro.hidden {
-  opacity: 0;
-  visibility: hidden;
-  pointer-events: none;
+@keyframes entrance {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
 
-.intro-inner {
-  max-width: 600px;
-  animation: introAppear 1.2s ease both;
+.small-label {
+    font-size: 10px;
+    letter-spacing: 4px;
+    font-weight: 800;
+    color: #6894c0;
+    margin-bottom: 25px;
 }
 
-.intro-icon {
-  width: 95px;
-  height: 95px;
-  margin: 0 auto 35px;
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-  background: rgba(255,255,255,.7);
-  box-shadow: 0 15px 55px #8567ba25;
-  font-size: 38px;
-  animation: heartbeat 2.5s infinite;
+.graffiti {
+    font-family: 'Permanent Marker', cursive;
+    color: #3988e3;
+    font-size: clamp(43px, 11vw, 72px);
+    line-height: 1.05;
+    transform: rotate(-5deg);
+    text-shadow:
+        3px 3px 0 #ffffff,
+        6px 6px 0 #a9d1ff,
+        9px 9px 0 rgba(47,116,190,.13);
+    margin-bottom: 25px;
 }
 
-.intro-label {
-  font-size: 10px;
-  letter-spacing: 4px;
-  text-transform: uppercase;
-  color: #8c73b9;
-  margin-bottom: 22px;
+.graffiti span {
+    color: #174b82;
 }
 
-.intro h1 {
-  font: 500 clamp(43px,8vw,75px)/1.2 'Playfair Display',serif;
-  color: var(--dark);
+.open-card {
+    position: relative;
+    background: rgba(255,255,255,.75);
+    border: 2px solid white;
+    border-radius: 28px;
+    padding: 35px 25px;
+    box-shadow: 0 25px 60px rgba(44,104,167,.16);
+    transform: rotate(1deg);
+    transition: .4s ease;
 }
 
-.intro h1 span {
-  color: #987acb;
-  font-style: italic;
+.open-card:hover {
+    transform: rotate(0deg) translateY(-5px);
 }
 
-.intro p {
-  max-width: 390px;
-  margin: 22px auto;
-  line-height: 1.9;
-  font-size: 14px;
-  color: #887b9c;
+.card-star {
+    font-size: 42px;
+    margin-bottom: 15px;
+    animation: twinkle 2s infinite alternate;
 }
 
-.enter-btn {
-  margin-top: 23px;
-  padding: 16px 31px;
-  border-radius: 50px;
-  background: var(--dark);
-  color: white;
-  box-shadow: 0 12px 35px #44345f35;
-  transition: .3s;
+@keyframes twinkle {
+    to { transform: rotate(15deg) scale(1.15); }
 }
 
-.enter-btn:hover {
-  transform: translateY(-4px);
+.card-title {
+    font-family: 'Caveat', cursive;
+    font-size: 37px;
+    color: #315f91;
+    margin-bottom: 10px;
 }
 
-.intro-bottom {
-  margin-top: 55px;
-  font-size: 10px;
-  letter-spacing: 2px;
-  color: #9b8cb3;
+.card-description {
+    font-size: 14px;
+    line-height: 1.8;
+    color: #7893b1;
+    margin-bottom: 24px;
 }
 
-@keyframes introAppear {
-  from { opacity:0; transform:translateY(25px); }
-  to { opacity:1; transform:translateY(0); }
+.open-button {
+    border: none;
+    background: #3989e4;
+    color: white;
+    padding: 15px 30px;
+    border-radius: 50px;
+    font-weight: 700;
+    font-size: 14px;
+    cursor: pointer;
+    box-shadow: 0 8px 20px rgba(57,137,228,.25);
+    transition: .3s;
 }
 
-@keyframes heartbeat {
-  50% { transform:scale(1.08); }
+.open-button:hover {
+    background: #226fc2;
+    transform: scale(1.06);
 }
 
-/* FLOATING PARTICLES */
-
-#particles {
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  overflow: hidden;
-  z-index: 2;
+.open-button:active {
+    transform: scale(.96);
 }
 
-.particle {
-  position: absolute;
-  bottom: -30px;
-  color: #a58bd8;
-  opacity: .45;
-  animation: floatParticle linear forwards;
+.scribble {
+    font-family: 'Permanent Marker', cursive;
+    color: #438ee0;
+    font-size: 17px;
+    transform: rotate(-8deg);
+    margin-top: 28px;
 }
 
-@keyframes floatParticle {
-  to {
-    transform: translateY(-110vh) rotate(360deg);
-    opacity: 0;
-  }
-}
-
-/* SCROLL PROGRESS */
-
-.scroll-progress {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 0;
-  height: 3px;
-  background: #9273cc;
-  z-index: 1100;
-  transition: width .1s;
-}
-
-/* NAVIGATION */
-
-.navbar {
-  position: fixed;
-  top: 15px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: min(95%,1100px);
-  padding: 12px 18px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  background: rgba(255,255,255,.78);
-  backdrop-filter: blur(22px);
-  -webkit-backdrop-filter: blur(22px);
-  border: 1px solid white;
-  border-radius: 20px;
-  box-shadow: var(--shadow);
-  z-index: 100;
-}
-
-.brand {
-  font: 20px 'Playfair Display',serif;
-  color: var(--dark);
-  white-space: nowrap;
-}
-
-.nav-links {
-  display: flex;
-  gap: 4px;
-  align-items: center;
-}
-
-.nav-links button {
-  padding: 10px 12px;
-  background: transparent;
-  color: var(--muted);
-  border-radius: 12px;
-  font-size: 12px;
-  transition: .25s;
-}
-
-.nav-links button.active,
-.nav-links button:hover {
-  background: var(--light);
-  color: var(--dark);
-}
-
-.music-btn {
-  padding: 11px 15px;
-  background: var(--dark);
-  color: white;
-  border-radius: 50px;
-  font-size: 11px;
-  white-space: nowrap;
-}
-
-.menu-btn {
-  display: none;
-  background: var(--light);
-  color: var(--dark);
-  border-radius: 12px;
-  padding: 10px 13px;
-  font-size: 18px;
-}
-
-/* PAGE SYSTEM */
-
-.page {
-  display: none;
-  min-height: 100vh;
-  padding: 130px 24px 75px;
-}
-
-.page.active {
-  display: block;
-  animation: pageIn .75s ease both;
-}
-
-@keyframes pageIn {
-  from { opacity:0; transform:translateY(20px); }
-  to { opacity:1; transform:translateY(0); }
-}
-
-.container {
-  max-width: 1150px;
-  width: 100%;
-  margin: auto;
-}
-
-.eyebrow {
-  font-size: 10px;
-  letter-spacing: 3px;
-  text-transform: uppercase;
-  color: #9577c9;
-  font-weight: 700;
-  margin-bottom: 18px;
-}
-
-h1,h2,h3 {
-  font-family: 'Playfair Display',serif;
-  font-weight: 500;
-  color: var(--dark);
-}
-
-h1 {
-  font-size: clamp(46px,7vw,82px);
-  line-height: 1.13;
-}
-
-h1 span { color: #a087d1; font-style: italic; }
-
-h2 { font-size: clamp(35px,5vw,58px); }
-
-.subtitle {
-  color: var(--muted);
-  font-size: 14px;
-  line-height: 2;
-  max-width: 520px;
-  margin-top: 19px;
-}
-
-.primary-btn {
-  padding: 15px 25px;
-  margin-top: 28px;
-  background: var(--dark);
-  color: white;
-  border-radius: 50px;
-  box-shadow: 0 10px 30px #44345f25;
-  transition: .3s;
-}
-
-.primary-btn:hover {
-  transform: translateY(-4px);
-}
-
-.secondary-btn {
-  padding: 13px 22px;
-  background: white;
-  border: 1px solid var(--light);
-  border-radius: 50px;
-  color: var(--dark);
-  margin-top: 20px;
-}
-
-/* HOME */
-
-.hero {
-  min-height: 73vh;
-  display: grid;
-  grid-template-columns: 1fr .85fr;
-  gap: 65px;
-  align-items: center;
-}
-
-.hero-image {
-  width: 100%;
-  max-width: 410px;
-  height: 550px;
-  margin: auto;
-  border: 10px solid white;
-  border-radius: 220px 220px 35px 35px;
-  overflow: hidden;
-  transform: rotate(2deg);
-  box-shadow: 0 30px 80px #69538e30;
-}
-
-.hero-image img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.hero-tag {
-  display: inline-block;
-  margin-top: 25px;
-  background: white;
-  border-radius: 15px;
-  padding: 14px 18px;
-  font-size: 12px;
-  color: var(--dark);
-  box-shadow: var(--shadow);
-}
-
-/* GALLERY */
-
-.section-heading { margin-bottom: 35px; }
-.section-heading.center { text-align: center; }
-.section-heading.center .subtitle { margin-left:auto; margin-right:auto; }
-
-.gallery-info {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 25px;
-  gap: 15px;
-}
+/* GALLERY SCREEN */
 
 .gallery {
-  columns: 4 220px;
-  column-gap: 17px;
+    width: 100%;
+    max-width: 700px;
+    text-align: center;
+    animation: entrance .8s ease;
 }
 
-.photo-card {
-  display: inline-block;
-  width: 100%;
-  break-inside: avoid;
-  margin-bottom: 17px;
-  padding: 8px;
-  background: white;
-  border-radius: 19px;
-  box-shadow: var(--shadow);
-  cursor: pointer;
-  transition: .3s;
+.gallery-heading {
+    font-family: 'Permanent Marker', cursive;
+    font-size: clamp(32px, 8vw, 50px);
+    color: #347fce;
+    text-shadow: 2px 3px white;
+    transform: rotate(-3deg);
+    margin-bottom: 10px;
 }
 
-.photo-card:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 20px 50px #6d569c25;
+.gallery-subtitle {
+    font-family: 'Caveat', cursive;
+    font-size: 23px;
+    color: #7396b9;
+    margin-bottom: 24px;
 }
 
-.photo-card img {
-  width: 100%;
-  display: block;
-  object-fit: cover;
-  aspect-ratio: 3/4;
-  background: var(--light);
-  border-radius: 12px;
+/* IMAGE FRAME */
+
+.photo-frame {
+    position: relative;
+    height: min(57vh, 490px);
+    min-height: 260px;
+    padding: 10px;
+    background: rgba(255,255,255,.78);
+    border: 2px solid white;
+    border-radius: 25px;
+    box-shadow: 0 22px 55px rgba(44,104,167,.2);
+    overflow: hidden;
 }
 
-.photo-card:nth-child(3n) img { aspect-ratio:1/1; }
-
-.photo-card img.missing {
-  display: none;
+.photo {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    border-radius: 16px;
+    transition: opacity .4s ease, transform .5s ease;
 }
 
-.photo-caption { padding: 12px 7px 8px; }
-.photo-caption h3 { font-size:17px; }
-.photo-caption p { font-size:11px; color:var(--muted); margin-top:5px; }
-
-/* SLIDESHOW */
-
-.slideshow {
-  max-width: 760px;
-  margin: auto;
-  background: white;
-  padding: 12px;
-  border-radius: 28px;
-  box-shadow: var(--shadow);
+.photo.fade {
+    opacity: 0;
+    transform: scale(.96) rotate(1deg);
 }
 
-.slide-image {
-  width: 100%;
-  height: min(60vh,600px);
-  object-fit: contain;
-  display: block;
-  background: #f0ebf8;
-  border-radius: 19px;
-  transition: opacity .35s;
+.photo-number {
+    display: flex;
+    justify-content: space-between;
+    margin: 17px 5px 10px;
+    color: #6f94b9;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
 }
-
-.slide-info {
-  text-align: center;
-  padding: 22px 10px;
-}
-
-.slide-info h3 { font-size:27px; }
-.slide-info p { color:var(--muted); font-size:13px; margin-top:8px; }
 
 .progress {
-  height: 3px;
-  background: var(--light);
-  margin: 0 12px 15px;
-  border-radius: 10px;
-  overflow: hidden;
+    width: 100%;
+    height: 5px;
+    background: rgba(79,140,205,.16);
+    border-radius: 20px;
+    overflow: hidden;
 }
 
 .progress-fill {
-  width: 0;
-  height: 100%;
-  background: var(--purple);
-  transition: width .4s;
+    width: 0%;
+    height: 100%;
+    background: linear-gradient(90deg, #9ccfff, #3688e3);
+    transition: width .4s ease;
 }
 
-.slide-controls {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 25px;
+/* CONTROLS */
+
+.controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 13px;
+    margin-top: 23px;
 }
 
-.circle-btn {
-  width: 44px;
-  height: 44px;
-  background: var(--light);
-  color: var(--dark);
-  border-radius: 50%;
-  font-size: 20px;
+.control {
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    border: 1px solid white;
+    background: rgba(255,255,255,.8);
+    color: #3476b6;
+    font-size: 18px;
+    cursor: pointer;
+    transition: .25s;
 }
 
-.slide-count { font-size:12px; color:var(--muted); }
-
-/* LOVE NOTES */
-
-.notes {
-  display: grid;
-  grid-template-columns: repeat(3,1fr);
-  gap: 18px;
+.control:hover {
+    transform: translateY(-3px);
+    background: white;
 }
 
-.note {
-  padding: 27px;
-  background: rgba(255,255,255,.86);
-  border: 1px solid white;
-  border-radius: 23px;
-  box-shadow: var(--shadow);
-  transition: .3s;
+.play {
+    border: none;
+    border-radius: 50px;
+    padding: 13px 25px;
+    min-width: 120px;
+    background: #3989e4;
+    color: white;
+    font-weight: 700;
+    cursor: pointer;
 }
 
-.note:hover { transform: translateY(-6px); }
-
-.note-icon { font-size:30px; margin-bottom:20px; }
-.note h3 { font-size:23px; }
-.note p { color:var(--muted); font-size:13px; line-height:1.9; margin-top:12px; }
-
-/* TIMELINE */
-
-.timeline {
-  max-width: 680px;
-  margin: 40px auto;
-  padding-left: 30px;
-  border-left: 2px solid #d9caf3;
+.play:hover {
+    background: #226fc2;
 }
 
-.memory {
-  position: relative;
-  background: white;
-  padding: 25px;
-  margin-bottom: 25px;
-  border-radius: 20px;
-  box-shadow: var(--shadow);
+.back-button {
+    margin-top: 25px;
+    background: transparent;
+    border: none;
+    color: #7293b5;
+    font-family: 'Caveat', cursive;
+    font-size: 21px;
+    cursor: pointer;
 }
 
-.memory::before {
-  content: "";
-  position: absolute;
-  left: -38px;
-  top: 27px;
-  width: 13px;
-  height: 13px;
-  border-radius: 50%;
-  background: var(--purple);
-  box-shadow: 0 0 0 6px var(--light);
+/* GRAFFITI DECORATIONS */
+
+.paint-sticker {
+    display: inline-block;
+    font-family: 'Permanent Marker', cursive;
+    color: #3687dc;
+    font-size: 16px;
+    transform: rotate(7deg);
+    margin-top: 25px;
 }
-
-.memory small { color:var(--purple); font-weight:700; }
-.memory h3 { font-size:23px; margin-top:9px; }
-.memory p { color:var(--muted); line-height:1.9; font-size:13px; margin-top:8px; }
-
-/* LETTER */
-
-.letter-area {
-  max-width: 700px;
-  margin: 45px auto;
-  text-align: center;
-}
-
-.envelope {
-  width: 190px;
-  height: 145px;
-  display: grid;
-  place-items: center;
-  margin: 35px auto 20px;
-  background: linear-gradient(135deg,#d6c6f5,#f0eaff);
-  border-radius: 20px;
-  box-shadow: var(--shadow);
-  font-size: 58px;
-  cursor: pointer;
-  transition: .4s;
-}
-
-.envelope:hover { transform:translateY(-7px) rotate(3deg); }
-
-.letter {
-  display: none;
-  background: white;
-  padding: clamp(25px,5vw,50px);
-  text-align: left;
-  border-radius: 24px;
-  color: #70637f;
-  font-size: 14px;
-  line-height: 2.1;
-  box-shadow: var(--shadow);
-  animation: pageIn .7s ease;
-}
-
-.letter.open { display:block; }
-.letter h2 { font-size:31px; margin-bottom:20px; }
-
-.signature {
-  margin-top: 30px;
-  font: italic 25px 'Playfair Display',serif;
-  color: var(--purple);
-}
-
-/* LIGHTBOX */
-
-.lightbox {
-  position: fixed;
-  inset: 0;
-  display: none;
-  align-items: center;
-  justify-content: center;
-  background: rgba(28,20,43,.96);
-  z-index: 500;
-  padding: 20px;
-}
-
-.lightbox.open { display:flex; }
-
-.lightbox img {
-  max-width: 92%;
-  max-height: 82dvh;
-  object-fit: contain;
-  border-radius: 16px;
-}
-
-.lightbox-close {
-  position: absolute;
-  top: 18px;
-  right: 25px;
-  background: transparent;
-  color: white;
-  font-size: 36px;
-}
-
-/* FOOTER */
-
-footer {
-  text-align: center;
-  padding: 35px 20px;
-  font-size: 12px;
-  color: var(--muted);
-}
-
-footer span { color:var(--purple); }
 
 /* MOBILE */
 
-@media(max-width:760px) {
+@media(max-width: 500px) {
+    .screen {
+        padding: 20px 16px;
+    }
 
-  .navbar {
-    top: 9px;
-    width: calc(100% - 18px);
-    padding: 10px 12px;
-  }
+    .open-card {
+        padding: 32px 20px;
+    }
 
-  .brand { font-size:16px; }
+    .photo-frame {
+        height: 53vh;
+        min-height: 250px;
+    }
 
-  .menu-btn {
-    display: block;
-    margin-left: auto;
-    margin-right: 8px;
-  }
+    .controls {
+        gap: 10px;
+    }
 
-  .nav-links {
-    display: none;
-    position: absolute;
-    top: 63px;
-    left: 0;
-    width: 100%;
-    padding: 12px;
-    border-radius: 17px;
-    background: rgba(255,255,255,.98);
-    box-shadow: var(--shadow);
-    flex-direction: column;
-    align-items: stretch;
-  }
-
-  .nav-links.open { display:flex; }
-
-  .nav-links button {
-    text-align: left;
-    padding: 13px;
-  }
-
-  .music-btn { padding:10px 11px; font-size:10px; }
-
-  .page { padding:105px 17px 50px; }
-
-  .hero {
-    grid-template-columns: 1fr;
-    gap: 35px;
-  }
-
-  .hero-image {
-    width: 78%;
-    height: 390px;
-  }
-
-  .gallery { columns:2 135px; column-gap:10px; }
-
-  .photo-card { padding:6px; margin-bottom:10px; border-radius:14px; }
-
-  .photo-card img { border-radius:9px; }
-
-  .photo-caption { padding:10px 5px 6px; }
-  .photo-caption h3 { font-size:14px; }
-  .photo-caption p { font-size:10px; }
-
-  .notes { grid-template-columns:repeat(2,1fr); gap:11px; }
-  .note { padding:18px; }
-  .note h3 { font-size:18px; }
-  .note p { font-size:12px; }
-
-  .slide-image { height:50dvh; }
-
-  .slide-info h3 { font-size:23px; }
-
+    .control {
+        width: 43px;
+        height: 43px;
+    }
 }
 
-@media(max-width:380px) {
-  .brand { font-size:14px; }
-  .music-btn { padding:9px; }
-  .notes { grid-template-columns:1fr; }
-  .hero-image { height:320px; }
-}
-
-@media(prefers-reduced-motion:reduce) {
-  *,*::before,*::after {
-    animation-duration:.01ms !important;
-    transition-duration:.01ms !important;
-    scroll-behavior:auto !important;
-  }
+@media(prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+    }
 }
 </style>
 </head>
 
 <body>
 
-<div class="glow one"></div>
-<div class="glow two"></div>
+<div class="blob one"></div>
+<div class="blob two"></div>
 
-<div class="scroll-progress" id="scrollProgress"></div>
-<div id="particles"></div>
+<div class="doodle d1">✦</div>
+<div class="doodle d2">♡</div>
+<div class="doodle d3">✧</div>
 
-<!-- OPENING EXPERIENCE -->
+<!-- OPENING CARD -->
 
-<div class="intro" id="intro">
+<section class="screen" id="opening">
 
-  <div class="intro-inner">
+    <div class="intro">
 
-    <div class="intro-icon">♡</div>
+        <div class="small-label">A SPECIAL LITTLE SURPRISE</div>
 
-    <div class="intro-label">A little surprise for someone special</div>
+        <h1 class="graffiti">
+            HEY<br>
+            <span>YOU!</span> 💙
+        </h1>
 
-    <h1>
-      I made something<br>
-      just for <span>you.</span>
-    </h1>
+        <div class="open-card">
 
-    <p>
-      A little collection of photographs, memories
-      and beautiful moments.
-      Take your time exploring.
-    </p>
+            <div class="card-star">💌</div>
 
-    <button class="enter-btn" id="enterButton">
-      Enter your little world ✧
-    </button>
+            <h2 class="card-title">
+                A little something for you...
+            </h2>
 
-    <div class="intro-bottom">
-      MADE WITH LOVE · JUST FOR YOU
-    </div>
+            <p class="card-description">
+                A bunch of pictures, little moments
+                and memories collected in one place.
+                <br>
+                I hope you like it.
+            </p>
 
-  </div>
+            <button class="open-button" onclick="openGallery()">
+                OPEN YOUR CARD ✨
+            </button>
 
-</div>
+        </div>
 
-<!-- MUSIC -->
-
-<audio id="music" loop preload="none">
-  <source src="soft-music.mp3" type="audio/mpeg">
-</audio>
-
-<!-- NAVIGATION -->
-
-<nav class="navbar">
-
-  <div class="brand">Her universe ♡</div>
-
-  <button class="menu-btn" id="menuBtn"
-          aria-label="Open navigation"
-          aria-expanded="false">☰</button>
-
-  <div class="nav-links" id="navLinks">
-    <button class="active" data-page="home">Home</button>
-    <button data-page="gallery">Gallery</button>
-    <button data-page="slideshow">Moments</button>
-    <button data-page="notes">Little things</button>
-    <button data-page="timeline">Memories</button>
-    <button data-page="letter">Letter</button>
-  </div>
-
-  <button class="music-btn" id="musicBtn">♫ Music</button>
-
-</nav>
-
-
-<main>
-
-<!-- HOME -->
-
-<section class="page active" id="home">
-
-  <div class="container hero">
-
-    <div>
-
-      <div class="eyebrow">A little universe of beautiful memories</div>
-
-      <h1>
-        A little world<br>
-        called <span>her.</span>
-      </h1>
-
-      <p class="subtitle">
-        Some people are beautiful in ways photographs
-        can never completely explain.
-        This little world is dedicated to the moments
-        that make her so special.
-      </p>
-
-      <div class="hero-tag">
-        ✧ A collection of memories worth keeping.
-      </div>
-
-      <br>
-
-      <button class="primary-btn" onclick="goTo('gallery')">
-        Explore her world →
-      </button>
+        <div class="scribble">
+            made just for you ♡
+        </div>
 
     </div>
-
-    <div class="hero-image">
-      <img src="photo1.jpg" alt="A favourite photograph">
-    </div>
-
-  </div>
 
 </section>
 
 
 <!-- PHOTO GALLERY -->
 
-<section class="page" id="gallery">
+<section class="screen hidden" id="gallery">
 
-  <div class="container">
+    <div class="gallery">
 
-    <div class="section-heading">
-      <div class="eyebrow">The collection</div>
-      <h2>Beautiful moments.</h2>
-      <p class="subtitle">
-        Every photograph has its own little story.
-      </p>
-    </div>
+        <div class="small-label">THE MEMORY WALL</div>
 
-    <div class="gallery-info">
-      <span style="font-size:12px;color:var(--muted)">
-        A little gallery of her ♡
-      </span>
+        <h1 class="gallery-heading">
+            OUR LITTLE WORLD
+        </h1>
 
-      <span id="photoCount"
-            style="font-size:12px;color:var(--purple)">
-      </span>
-    </div>
-
-    <div class="gallery" id="gallery"></div>
-
-    <div style="text-align:center">
-      <button class="primary-btn" onclick="goTo('slideshow')">
-        Relive these moments →
-      </button>
-    </div>
-
-  </div>
-
-</section>
-
-
-<!-- CINEMATIC SLIDESHOW -->
-
-<section class="page" id="slideshow">
-
-  <div class="container">
-
-    <div class="section-heading center">
-      <div class="eyebrow">A moment to remember</div>
-      <h2>Just her.</h2>
-      <p class="subtitle">
-        Let the pictures tell their own little stories.
-      </p>
-    </div>
-
-    <div class="slideshow">
-
-      <img class="slide-image"
-           id="slideImage"
-           src="photo1.jpg"
-           alt="Photo memory">
-
-      <div class="slide-info">
-        <h3 id="slideTitle">A beautiful moment</h3>
-        <p id="slideCaption">A little memory to keep.</p>
-      </div>
-
-      <div class="progress">
-        <div class="progress-fill" id="progressFill"></div>
-      </div>
-
-      <div class="slide-controls">
-
-        <button class="circle-btn"
-                onclick="previousSlide()"
-                aria-label="Previous photo">←</button>
-
-        <span class="slide-count" id="slideCount"></span>
-
-        <button class="circle-btn"
-                onclick="nextSlide()"
-                aria-label="Next photo">→</button>
-
-      </div>
-
-      <div style="text-align:center;padding:15px">
-        <button class="secondary-btn"
-                id="playBtn"
-                onclick="toggleSlideshow()">
-          ▶ Play memories
-        </button>
-      </div>
-
-    </div>
-
-  </div>
-
-</section>
-
-
-<!-- LITTLE THINGS -->
-
-<section class="page" id="notes">
-
-  <div class="container">
-
-    <div class="section-heading">
-      <div class="eyebrow">Beyond the photographs</div>
-      <h2>The little things.</h2>
-      <p class="subtitle">
-        Some of the most beautiful things about someone
-        cannot be captured in a picture.
-      </p>
-    </div>
-
-    <div class="notes">
-
-      <div class="note">
-        <div class="note-icon">🌷</div>
-        <h3>Your smile</h3>
-        <p>A little thing that can make an ordinary day feel special.</p>
-      </div>
-
-      <div class="note">
-        <div class="note-icon">🦋</div>
-        <h3>Your personality</h3>
-        <p>There is something wonderfully unique about you.</p>
-      </div>
-
-      <div class="note">
-        <div class="note-icon">✨</div>
-        <h3>Your energy</h3>
-        <p>You have your own way of making moments memorable.</p>
-      </div>
-
-      <div class="note">
-        <div class="note-icon">💜</div>
-        <h3>Your kindness</h3>
-        <p>The little ways you care mean so much.</p>
-      </div>
-
-      <div class="note">
-        <div class="note-icon">🌙</div>
-        <h3>Your laugh</h3>
-        <p>A sound that makes everything feel lighter.</p>
-      </div>
-
-      <div class="note">
-        <div class="note-icon">💫</div>
-        <h3>Simply you</h3>
-        <p>No explanation needed. You are wonderfully yourself.</p>
-      </div>
-
-    </div>
-
-  </div>
-
-</section>
-
-
-<!-- MEMORY TIMELINE -->
-
-<section class="page" id="timeline">
-
-  <div class="container">
-
-    <div class="section-heading center">
-      <div class="eyebrow">Little pieces of forever</div>
-      <h2>Our memories.</h2>
-      <p class="subtitle">
-        Replace these with your favourite shared moments.
-      </p>
-    </div>
-
-    <div class="timeline">
-
-      <div class="memory">
-        <small>CHAPTER 01</small>
-        <h3>The beginning ♡</h3>
-        <p>Write about how you first met.</p>
-      </div>
-
-      <div class="memory">
-        <small>CHAPTER 02</small>
-        <h3>A favourite day 🌷</h3>
-        <p>Describe a day you will always remember.</p>
-      </div>
-
-      <div class="memory">
-        <small>CHAPTER 03</small>
-        <h3>A little adventure ✨</h3>
-        <p>Add a funny or beautiful shared memory.</p>
-      </div>
-
-      <div class="memory">
-        <small>CHAPTER 04</small>
-        <h3>More memories to come 💜</h3>
-        <p>The best stories are still being written.</p>
-      </div>
-
-    </div>
-
-  </div>
-
-</section>
-
-
-<!-- FINAL LETTER -->
-
-<section class="page" id="letter">
-
-  <div class="container">
-
-    <div class="letter-area">
-
-      <div class="eyebrow">A little something from my heart</div>
-
-      <h2>For you, always.</h2>
-
-      <p class="subtitle" style="margin:20px auto">
-        There is one final surprise waiting here.
-      </p>
-
-      <div class="envelope"
-           id="envelope"
-           onclick="openLetter()">💌</div>
-
-      <p id="hint" style="color:var(--muted);font-size:13px">
-        Tap to open your letter.
-      </p>
-
-      <div class="letter" id="letterContent">
-
-        <h2>Dear you,</h2>
-
-        <p>
-          I wanted to create a little place where I could
-          collect some of my favourite photographs and
-          moments of you.
+        <p class="gallery-subtitle">
+            every picture has a little story ♡
         </p>
 
-        <br>
+        <div class="photo-frame">
 
-        <p>
-          Every photograph reminds me of something
-          wonderful, and I hope looking through these
-          pages makes you smile.
-        </p>
+            <img
+                id="photo"
+                class="photo"
+                src="photo1.jpg"
+                alt="Memory"
+            >
 
-        <br>
-
-        <p>
-          I hope you always remember that you are
-          appreciated, admired and special.
-        </p>
-
-        <br>
-
-        <p>
-          Thank you for being exactly who you are.
-        </p>
-
-        <div class="signature">
-          With lots of love, ♡
         </div>
 
-      </div>
+        <div class="photo-number">
 
-      <button class="secondary-btn" onclick="goTo('home')">
-        Back to the beginning ↗
-      </button>
+            <span>PHOTO COLLECTION ✦</span>
+
+            <span id="counter">01 / 50</span>
+
+        </div>
+
+        <div class="progress">
+            <div class="progress-fill" id="progress"></div>
+        </div>
+
+        <div class="controls">
+
+            <button class="control" onclick="previousPhoto()">
+                ❮
+            </button>
+
+            <button class="play" id="playButton" onclick="togglePlay()">
+                ▶ PLAY
+            </button>
+
+            <button class="control" onclick="nextPhoto()">
+                ❯
+            </button>
+
+        </div>
+
+        <div class="paint-sticker">
+            YOU + THESE MEMORIES = ♡
+        </div>
+
+        <br>
+
+        <button class="back-button" onclick="goBack()">
+            ← back to your card
+        </button>
 
     </div>
 
-  </div>
-
 </section>
-
-</main>
-
-<footer>
-  Made with <span>♥</span> and a little lavender magic.
-  <br><br>
-  A little universe dedicated to her.
-</footer>
-
-
-<!-- IMAGE LIGHTBOX -->
-
-<div class="lightbox" id="lightbox"
-     onclick="closeLightbox(event)">
-
-  <button class="lightbox-close"
-          aria-label="Close photo"
-          onclick="closeLightbox(event)">×</button>
-
-  <img id="lightboxImage" src="" alt="Expanded photo">
-
-</div>
 
 
 <script>
 
-/* =====================================
-   PHOTO SETTINGS
-   ===================================== */
+/* CHANGE THIS TO YOUR PHOTO COUNT */
 
-// Change the number to your actual photo count.
-// Your files should be photo1.jpg, photo2.jpg, etc.
+const TOTAL_PHOTOS = 50;
+const EXTENSION = "jpg";
+const SPEED = 3500;
 
-const PHOTO_COUNT = 60;
-const PHOTO_EXTENSION = "jpg";
+let current = 1;
+let playing = false;
+let timer = null;
+let transitionTimer = null;
 
-// Change these captions whenever you want.
-
-const captions = [
-  "That beautiful smile.",
-  "A little sunshine.",
-  "Simply her.",
-  "A moment worth keeping.",
-  "Her kind of magic.",
-  "A pretty little memory.",
-  "One of my favourites.",
-  "Just being herself."
-];
-
-const photos = Array.from(
-  {length: PHOTO_COUNT},
-  (_,i) => ({
-    src: `photo${i+1}.${PHOTO_EXTENSION}`,
-    title: captions[i % captions.length],
-    caption: "A little memory to keep forever."
-  })
-);
-
-
-/* =====================================
-   INTRO
-   ===================================== */
-
-const intro = document.getElementById("intro");
-const enterButton = document.getElementById("enterButton");
-
-enterButton.addEventListener("click", () => {
-
-  intro.classList.add("hidden");
-
-  window.scrollTo({top:0,behavior:"smooth"});
-
-  // Music is deliberately not autoplayed.
-  // Visitor can start it with the Music button.
-
-});
-
-
-/* =====================================
-   NAVIGATION
-   ===================================== */
-
-const navLinks = document.getElementById("navLinks");
-const menuBtn = document.getElementById("menuBtn");
-
-function goTo(id) {
-
-  document.querySelectorAll(".page").forEach(page => {
-    page.classList.remove("active");
-  });
-
-  document.getElementById(id).classList.add("active");
-
-  document.querySelectorAll("[data-page]").forEach(btn => {
-    btn.classList.toggle(
-      "active",
-      btn.dataset.page === id
-    );
-  });
-
-  navLinks.classList.remove("open");
-  menuBtn.textContent = "☰";
-  menuBtn.setAttribute("aria-expanded","false");
-
-  window.scrollTo({top:0,behavior:"smooth"});
-
-  stopSlideshow();
-
-}
-
-document.querySelectorAll("[data-page]").forEach(btn => {
-  btn.addEventListener("click",() => goTo(btn.dataset.page));
-});
-
-menuBtn.addEventListener("click",() => {
-
-  const open = navLinks.classList.toggle("open");
-
-  menuBtn.textContent = open ? "×" : "☰";
-  menuBtn.setAttribute("aria-expanded",String(open));
-
-});
-
-
-/* =====================================
-   SCROLL PROGRESS
-   ===================================== */
-
-window.addEventListener("scroll",() => {
-
-  const total =
-    document.documentElement.scrollHeight - window.innerHeight;
-
-  const progress =
-    total > 0 ? window.scrollY / total * 100 : 0;
-
-  document.getElementById("scrollProgress").style.width =
-    progress + "%";
-
-},{passive:true});
-
-
-/* =====================================
-   BUILD GALLERY
-   ===================================== */
-
+const opening = document.getElementById("opening");
 const gallery = document.getElementById("gallery");
 
-document.getElementById("photoCount").textContent =
-  photos.length + " photographs";
-
-photos.forEach((photo,index) => {
-
-  const card = document.createElement("article");
-  card.className = "photo-card";
-
-  const img = document.createElement("img");
-
-  img.src = photo.src;
-  img.alt = photo.title;
-  img.loading = "lazy";
-  img.decoding = "async";
-
-  // Hide missing images instead of showing broken icons.
-
-  img.addEventListener("error",() => {
-    card.remove();
-  });
-
-  const caption = document.createElement("div");
-  caption.className = "photo-caption";
-
-  const heading = document.createElement("h3");
-  heading.textContent = photo.title;
-
-  const description = document.createElement("p");
-  description.textContent =
-    "MEMORY " + String(index+1).padStart(2,"0");
-
-  caption.append(heading,description);
-  card.append(img,caption);
-
-  card.addEventListener("click",() => {
-    openLightbox(index);
-  });
-
-  gallery.appendChild(card);
-
-});
+const photo = document.getElementById("photo");
+const counter = document.getElementById("counter");
+const progress = document.getElementById("progress");
+const playButton = document.getElementById("playButton");
 
 
-/* =====================================
-   CINEMATIC SLIDESHOW
-   ===================================== */
+/* OPEN THE CARD */
 
-let currentSlide = 0;
-let slideshowTimer = null;
+function openGallery() {
 
-const slideImage = document.getElementById("slideImage");
-const slideTitle = document.getElementById("slideTitle");
-const slideCaption = document.getElementById("slideCaption");
-const slideCount = document.getElementById("slideCount");
-const progressFill = document.getElementById("progressFill");
-const playBtn = document.getElementById("playBtn");
+    opening.classList.add("hidden");
+    gallery.classList.remove("hidden");
 
-function updateSlide() {
-
-  const photo = photos[currentSlide];
-
-  slideImage.style.opacity = "0";
-
-  setTimeout(() => {
-
-    slideImage.src = photo.src;
-    slideImage.alt = photo.title;
-
-    slideTitle.textContent = photo.title;
-    slideCaption.textContent = photo.caption;
-
-    slideCount.textContent =
-      `${currentSlide+1} / ${photos.length}`;
-
-    progressFill.style.width =
-      `${(currentSlide+1)/photos.length*100}%`;
-
-    slideImage.style.opacity = "1";
-
-  },180);
+    current = 1;
+    updateDisplay();
+    changePhoto(current);
 
 }
 
-function nextSlide() {
 
-  currentSlide = (currentSlide+1)%photos.length;
+/* GO BACK */
 
-  updateSlide();
+function goBack() {
 
-}
-
-function previousSlide() {
-
-  currentSlide =
-    (currentSlide-1+photos.length)%photos.length;
-
-  updateSlide();
-
-}
-
-function toggleSlideshow() {
-
-  if(slideshowTimer) {
     stopSlideshow();
-    return;
-  }
 
-  playBtn.textContent = "Ⅱ Pause memories";
+    gallery.classList.add("hidden");
+    opening.classList.remove("hidden");
 
-  slideshowTimer = setInterval(nextSlide,3500);
+}
+
+
+/* PHOTO PATH */
+
+function getPhoto(number) {
+    return `photo${number}.${EXTENSION}`;
+}
+
+
+/* UPDATE COUNTER */
+
+function updateDisplay() {
+
+    counter.textContent =
+        String(current).padStart(2, "0") +
+        " / " +
+        String(TOTAL_PHOTOS).padStart(2, "0");
+
+    progress.style.width =
+        (current / TOTAL_PHOTOS * 100) + "%";
+
+}
+
+
+/* CHANGE PHOTO */
+
+function changePhoto(number) {
+
+    photo.classList.add("fade");
+
+    clearTimeout(transitionTimer);
+
+    const nextImage = new Image();
+
+    nextImage.onload = () => {
+
+        transitionTimer = setTimeout(() => {
+
+            photo.src = nextImage.src;
+            photo.classList.remove("fade");
+
+        }, 250);
+
+    };
+
+    nextImage.onerror = () => {
+
+        photo.classList.remove("fade");
+
+        console.error("Could not load:", getPhoto(number));
+
+    };
+
+    nextImage.src = getPhoto(number);
+
+}
+
+
+/* NEXT */
+
+function nextPhoto() {
+
+    current++;
+
+    if (current > TOTAL_PHOTOS) {
+        current = 1;
+    }
+
+    changePhoto(current);
+    updateDisplay();
+
+}
+
+
+/* PREVIOUS */
+
+function previousPhoto() {
+
+    current--;
+
+    if (current < 1) {
+        current = TOTAL_PHOTOS;
+    }
+
+    changePhoto(current);
+    updateDisplay();
+
+}
+
+
+/* PLAY / PAUSE */
+
+function togglePlay() {
+
+    if (playing) {
+        stopSlideshow();
+    } else {
+        startSlideshow();
+    }
+
+}
+
+function startSlideshow() {
+
+    playing = true;
+
+    playButton.textContent = "Ⅱ PAUSE";
+
+    timer = setInterval(() => {
+        nextPhoto();
+    }, SPEED);
 
 }
 
 function stopSlideshow() {
 
-  if(slideshowTimer) {
-    clearInterval(slideshowTimer);
-    slideshowTimer = null;
-  }
+    playing = false;
 
-  playBtn.textContent = "▶ Play memories";
+    clearInterval(timer);
+
+    playButton.textContent = "▶ PLAY";
 
 }
 
-updateSlide();
 
+/* KEYBOARD */
 
-/* =====================================
-   MUSIC
-   ===================================== */
+document.addEventListener("keydown", (event) => {
 
-const music = document.getElementById("music");
-const musicBtn = document.getElementById("musicBtn");
+    if (gallery.classList.contains("hidden")) return;
 
-let playing = false;
+    if (event.key === "ArrowRight") nextPhoto();
 
-musicBtn.addEventListener("click",async() => {
+    if (event.key === "ArrowLeft") previousPhoto();
 
-  if(!playing) {
-
-    try {
-
-      await music.play();
-
-      playing = true;
-      musicBtn.textContent = "♫ Playing";
-
-    } catch(error) {
-
-      musicBtn.textContent = "♫ Try again";
-
+    if (event.code === "Space") {
+        event.preventDefault();
+        togglePlay();
     }
 
-  } else {
-
-    music.pause();
-
-    playing = false;
-    musicBtn.textContent = "♫ Music";
-
-  }
-
-});
-
-music.addEventListener("error",() => {
-  musicBtn.textContent = "♫ Add music";
 });
 
 
-/* =====================================
-   LETTER REVEAL
-   ===================================== */
-
-function openLetter() {
-
-  const letter = document.getElementById("letterContent");
-  const envelope = document.getElementById("envelope");
-  const hint = document.getElementById("hint");
-
-  const opened = letter.classList.toggle("open");
-
-  envelope.textContent = opened ? "💜" : "💌";
-
-  hint.textContent = opened
-    ? "A little message, just for you."
-    : "Tap to open your letter.";
-
-}
-
-
-/* =====================================
-   LIGHTBOX
-   ===================================== */
-
-const lightbox = document.getElementById("lightbox");
-const lightboxImage = document.getElementById("lightboxImage");
-
-function openLightbox(index) {
-
-  lightboxImage.src = photos[index].src;
-  lightboxImage.alt = photos[index].title;
-
-  lightbox.classList.add("open");
-
-}
-
-function closeLightbox(event) {
-
-  if(
-    event.target === lightbox ||
-    event.target.classList.contains("lightbox-close")
-  ) {
-    lightbox.classList.remove("open");
-  }
-
-}
-
-
-/* =====================================
-   TOUCH SWIPE
-   ===================================== */
+/* TOUCH SWIPE */
 
 let touchStart = 0;
 
-slideImage.addEventListener("touchstart",event => {
+photo.addEventListener("touchstart", (event) => {
 
-  touchStart = event.changedTouches[0].screenX;
+    touchStart = event.changedTouches[0].screenX;
 
-},{passive:true});
+}, { passive: true });
 
-slideImage.addEventListener("touchend",event => {
+photo.addEventListener("touchend", (event) => {
 
-  const difference =
-    event.changedTouches[0].screenX-touchStart;
+    const touchEnd = event.changedTouches[0].screenX;
 
-  if(Math.abs(difference)>50) {
+    const distance = touchStart - touchEnd;
 
-    difference<0 ? nextSlide() : previousSlide();
+    if (Math.abs(distance) > 45) {
 
-  }
+        if (distance > 0) {
+            nextPhoto();
+        } else {
+            previousPhoto();
+        }
 
-},{passive:true});
+    }
 
-
-/* =====================================
-   KEYBOARD CONTROLS
-   ===================================== */
-
-document.addEventListener("keydown",event => {
-
-  if(event.key==="Escape") {
-
-    lightbox.classList.remove("open");
-    navLinks.classList.remove("open");
-
-  }
-
-  if(event.key==="ArrowRight") nextSlide();
-  if(event.key==="ArrowLeft") previousSlide();
-
-});
+}, { passive: true });
 
 
-/* =====================================
-   FLOATING LAVENDER PARTICLES
-   ===================================== */
+/* INITIAL PHOTO */
 
-const particles = document.getElementById("particles");
-
-const symbols = ["♡","✦","✧","·"];
-
-function createParticle() {
-
-  const particle = document.createElement("span");
-
-  particle.className = "particle";
-
-  particle.textContent =
-    symbols[Math.floor(Math.random()*symbols.length)];
-
-  particle.style.left = Math.random()*100+"%";
-
-  particle.style.fontSize =
-    (10+Math.random()*15)+"px";
-
-  const duration = 9+Math.random()*10;
-
-  particle.style.animationDuration = duration+"s";
-
-  particles.appendChild(particle);
-
-  setTimeout(() => particle.remove(),duration*1000);
-
-}
-
-setInterval(createParticle,1100);
+updateDisplay();
 
 </script>
-
-</body>
-</html>
-
-  <style>
-    body {
-      background: #fdf2f8;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      min-height: 100vh;
-      margin: 0;
-      padding: 20px;
-    }
-    .card {
-      background: white;
-      padding: 30px;
-      border-radius: 24px;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
-      max-width: 360px;
-      width: 100%;
-      text-align: center;
-    }
-    img {
-      width: 180px;
-      border-radius: 18px;
-      margin-bottom: 15px;
-    }
-    h2 {
-      color: #f43f5e;
-      font-size: 1.5rem;
-      font-weight: 700;
-      margin-bottom: 8px;
-    }
-    p {
-      color: #64748b;
-      font-size: 0.95rem;
-      margin-bottom: 24px;
-      line-height: 1.4;
-    }
-    .btn-group {
-      display: flex;
-      gap: 12px;
-    }
-    .btn {
-      flex: 1;
-      padding: 12px 16px;
-      border-radius: 16px;
-      font-weight: 600;
-      font-size: 0.95rem;
-      text-decoration: none;
-      transition: transform 0.15s ease, opacity 0.15s ease;
-    }
-    .btn-yes {
-      background: #f43f5e;
-      color: white;
-    }
-    .btn-no {
-      background: #10b981;
-      color: white;
-    }
-    .btn:active {
-      transform: scale(0.96);
-    }
-  </style>
-</head>
-<body>
-
-  <div class="card">
-    <!-- Shy Cat GIF -->
-    <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExM3Z2bzBxZ2x3Zmd1ZndhdnA3ejB4eXZyb2NycWVrdGJmd241Z296ciZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/L9543L40I4JfG/giphy.gif" alt="Asking Cat">
-    
-    <h2>Are you mad at me? 🥺</h2>
-    <p>Be honest... aaj ka roast lowkey zyaada ho gaya tha kya?</p>
-
-    <div class="btn-group">
-      <a href="yes.html" class="btn btn-yes">Haan thoda 😾</a>
-      <a href="no.html" class="btn btn-no">Nahi re chill 😸</a>
-    </div>
-  </div>
 
 </body>
 </html>
