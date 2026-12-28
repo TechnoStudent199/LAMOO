@@ -1,96 +1,738 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>My Bad 🌸</title>
-  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
-  <style>
-    body {
-      background: #fff1f2;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      min-height: 100vh;
-      margin: 0;
-      padding: 20px;
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#dceeff">
+<title>Hey You 💙</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Permanent+Marker&family=DM+Sans:wght@400;500;600;700;800&family=Caveat:wght@600;700&display=swap');
+
+:root {
+    --blue: #388be8;
+    --dark: #174b82;
+    --light: #e9f4ff;
+    --white: #ffffff;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    min-height: 100dvh;
+    overflow-x: hidden;
+    font-family: 'DM Sans', sans-serif;
+    color: var(--dark);
+    background:
+        radial-gradient(circle at 10% 15%, #b9dcff 0%, transparent 35%),
+        radial-gradient(circle at 90% 85%, #a8d1ff 0%, transparent 35%),
+        linear-gradient(135deg, #f8fbff, #dceeff, #c6e1ff);
+}
+
+/* BACKGROUND DECORATIONS */
+
+.blob {
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(55px);
+    opacity: .55;
+    pointer-events: none;
+    animation: float 8s ease-in-out infinite alternate;
+}
+
+.blob.one {
+    width: 220px;
+    height: 220px;
+    background: #75b7ff;
+    top: 5%;
+    left: -80px;
+}
+
+.blob.two {
+    width: 250px;
+    height: 250px;
+    background: #9bcaff;
+    bottom: 0;
+    right: -90px;
+    animation-delay: 2s;
+}
+
+@keyframes float {
+    to { transform: translateY(35px) translateX(15px); }
+}
+
+.doodle {
+    position: fixed;
+    font-size: 25px;
+    opacity: .45;
+    animation: bob 4s ease-in-out infinite alternate;
+    pointer-events: none;
+}
+
+.d1 { top: 12%; right: 10%; }
+.d2 { bottom: 15%; left: 7%; animation-delay: 1s; }
+.d3 { top: 55%; right: 5%; animation-delay: 2s; }
+
+@keyframes bob {
+    to { transform: rotate(20deg) translateY(-15px); }
+}
+
+/* GENERAL */
+
+.screen {
+    min-height: 100vh;
+    min-height: 100dvh;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 25px 17px;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* OPENING SCREEN */
+
+.intro {
+    text-align: center;
+    width: 100%;
+    max-width: 490px;
+    animation: entrance 1s ease;
+}
+
+@keyframes entrance {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
     }
-    .card {
-      background: white;
-      padding: 30px;
-      border-radius: 24px;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
-      max-width: 360px;
-      width: 100%;
-      text-align: center;
+    to {
+        opacity: 1;
+        transform: translateY(0);
     }
-    img {
-      width: 180px;
-      border-radius: 18px;
-      margin-bottom: 15px;
+}
+
+.small-label {
+    font-size: 10px;
+    letter-spacing: 4px;
+    font-weight: 800;
+    color: #6894c0;
+    margin-bottom: 25px;
+}
+
+.graffiti {
+    font-family: 'Permanent Marker', cursive;
+    color: #3988e3;
+    font-size: clamp(43px, 11vw, 72px);
+    line-height: 1.05;
+    transform: rotate(-5deg);
+    text-shadow:
+        3px 3px 0 #ffffff,
+        6px 6px 0 #a9d1ff,
+        9px 9px 0 rgba(47,116,190,.13);
+    margin-bottom: 25px;
+}
+
+.graffiti span {
+    color: #174b82;
+}
+
+.open-card {
+    position: relative;
+    background: rgba(255,255,255,.75);
+    border: 2px solid white;
+    border-radius: 28px;
+    padding: 35px 25px;
+    box-shadow: 0 25px 60px rgba(44,104,167,.16);
+    transform: rotate(1deg);
+    transition: .4s ease;
+}
+
+.open-card:hover {
+    transform: rotate(0deg) translateY(-5px);
+}
+
+.card-star {
+    font-size: 42px;
+    margin-bottom: 15px;
+    animation: twinkle 2s infinite alternate;
+}
+
+@keyframes twinkle {
+    to { transform: rotate(15deg) scale(1.15); }
+}
+
+.card-title {
+    font-family: 'Caveat', cursive;
+    font-size: 37px;
+    color: #315f91;
+    margin-bottom: 10px;
+}
+
+.card-description {
+    font-size: 14px;
+    line-height: 1.8;
+    color: #7893b1;
+    margin-bottom: 24px;
+}
+
+.open-button {
+    border: none;
+    background: #3989e4;
+    color: white;
+    padding: 15px 30px;
+    border-radius: 50px;
+    font-weight: 700;
+    font-size: 14px;
+    cursor: pointer;
+    box-shadow: 0 8px 20px rgba(57,137,228,.25);
+    transition: .3s;
+}
+
+.open-button:hover {
+    background: #226fc2;
+    transform: scale(1.06);
+}
+
+.open-button:active {
+    transform: scale(.96);
+}
+
+.scribble {
+    font-family: 'Permanent Marker', cursive;
+    color: #438ee0;
+    font-size: 17px;
+    transform: rotate(-8deg);
+    margin-top: 28px;
+}
+
+/* GALLERY SCREEN */
+
+.gallery {
+    width: 100%;
+    max-width: 700px;
+    text-align: center;
+    animation: entrance .8s ease;
+}
+
+.gallery-heading {
+    font-family: 'Permanent Marker', cursive;
+    font-size: clamp(32px, 8vw, 50px);
+    color: #347fce;
+    text-shadow: 2px 3px white;
+    transform: rotate(-3deg);
+    margin-bottom: 10px;
+}
+
+.gallery-subtitle {
+    font-family: 'Caveat', cursive;
+    font-size: 23px;
+    color: #7396b9;
+    margin-bottom: 24px;
+}
+
+/* IMAGE FRAME */
+
+.photo-frame {
+    position: relative;
+    height: min(57vh, 490px);
+    min-height: 260px;
+    padding: 10px;
+    background: rgba(255,255,255,.78);
+    border: 2px solid white;
+    border-radius: 25px;
+    box-shadow: 0 22px 55px rgba(44,104,167,.2);
+    overflow: hidden;
+}
+
+.photo {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    border-radius: 16px;
+    transition: opacity .4s ease, transform .5s ease;
+}
+
+.photo.fade {
+    opacity: 0;
+    transform: scale(.96) rotate(1deg);
+}
+
+.photo-number {
+    display: flex;
+    justify-content: space-between;
+    margin: 17px 5px 10px;
+    color: #6f94b9;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.progress {
+    width: 100%;
+    height: 5px;
+    background: rgba(79,140,205,.16);
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    width: 0%;
+    height: 100%;
+    background: linear-gradient(90deg, #9ccfff, #3688e3);
+    transition: width .4s ease;
+}
+
+/* CONTROLS */
+
+.controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 13px;
+    margin-top: 23px;
+}
+
+.control {
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    border: 1px solid white;
+    background: rgba(255,255,255,.8);
+    color: #3476b6;
+    font-size: 18px;
+    cursor: pointer;
+    transition: .25s;
+}
+
+.control:hover {
+    transform: translateY(-3px);
+    background: white;
+}
+
+.play {
+    border: none;
+    border-radius: 50px;
+    padding: 13px 25px;
+    min-width: 120px;
+    background: #3989e4;
+    color: white;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.play:hover {
+    background: #226fc2;
+}
+
+.back-button {
+    margin-top: 25px;
+    background: transparent;
+    border: none;
+    color: #7293b5;
+    font-family: 'Caveat', cursive;
+    font-size: 21px;
+    cursor: pointer;
+}
+
+/* GRAFFITI DECORATIONS */
+
+.paint-sticker {
+    display: inline-block;
+    font-family: 'Permanent Marker', cursive;
+    color: #3687dc;
+    font-size: 16px;
+    transform: rotate(7deg);
+    margin-top: 25px;
+}
+
+/* MOBILE */
+
+@media(max-width: 500px) {
+    .screen {
+        padding: 20px 16px;
     }
-    h2 {
-      color: #f43f5e;
-      font-size: 1.5rem;
-      font-weight: 700;
-      margin-bottom: 10px;
+
+    .open-card {
+        padding: 32px 20px;
     }
-    p {
-      color: #475569;
-      font-size: 0.95rem;
-      line-height: 1.5;
-      margin-bottom: 15px;
+
+    .photo-frame {
+        height: 53vh;
+        min-height: 250px;
     }
-    .message-box {
-      background: #fff5f5;
-      border: 1px solid #fecdd3;
-      padding: 14px;
-      border-radius: 16px;
-      color: #9f1239;
-      font-size: 0.9rem;
-      line-height: 1.4;
-      margin-bottom: 20px;
-      text-align: left;
+
+    .controls {
+        gap: 10px;
     }
-    .btn {
-      background: #f43f5e;
-      color: white;
-      border: none;
-      padding: 12px;
-      border-radius: 16px;
-      font-weight: 600;
-      font-size: 0.95rem;
-      width: 100%;
-      cursor: pointer;
-      transition: transform 0.15s ease;
+
+    .control {
+        width: 43px;
+        height: 43px;
     }
-    .btn:active {
-      transform: scale(0.96);
+}
+
+@media(prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
     }
-  </style>
+}
+</style>
 </head>
+
 <body>
 
-  <div class="card">
-    <!-- Apology Hug Cat GIF -->
-    <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExM3NpaWNsd2EwbGFpd3BmeWVnZTVwN29vMzlnenFqZGtrbmJzcXF4MCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/K1tgb1IUeBOXS/giphy.gif" alt="Cat Apology">
-    
-    <h2>My bad, fr! 🐾</h2>
-    <p>Galti ho gayi bro, didn't mean to go overboard with the teasing today.</p>
+<div class="blob one"></div>
+<div class="blob two"></div>
 
-    <div class="message-box">
-      ✨ <b>Real talk:</b> You're genuinely super fun to talk to and your vibe is top tier. Thanks for being cool even when I act stupid 💀
+<div class="doodle d1">✦</div>
+<div class="doodle d2">♡</div>
+<div class="doodle d3">✧</div>
+
+<!-- OPENING CARD -->
+
+<section class="screen" id="opening">
+
+    <div class="intro">
+
+        <div class="small-label">A SPECIAL LITTLE SURPRISE</div>
+
+        <h1 class="graffiti">
+            HEY<br>
+            <span>YOU!</span> 💙
+        </h1>
+
+        <div class="open-card">
+
+            <div class="card-star">💌</div>
+
+            <h2 class="card-title">
+                A little something for you...
+            </h2>
+
+            <p class="card-description">
+                A bunch of pictures, little moments
+                and memories collected in one place.
+                <br>
+                I hope you like it.
+            </p>
+
+            <button class="open-button" onclick="openGallery()">
+                OPEN YOUR CARD ✨
+            </button>
+
+        </div>
+
+        <div class="scribble">
+            made just for you ♡
+        </div>
+
     </div>
 
-    <button class="btn" onclick="popConfetti()">Smile now? 😊</button>
-  </div>
+</section>
 
-  <script>
-    function popConfetti() {
-      confetti({ particleCount: 100, spread: 70, origin: { y: 0.6 } });
-      alert("Yayy, glad we're good! 💖");
+
+<!-- PHOTO GALLERY -->
+
+<section class="screen hidden" id="gallery">
+
+    <div class="gallery">
+
+        <div class="small-label">THE MEMORY WALL</div>
+
+        <h1 class="gallery-heading">
+            OUR LITTLE WORLD
+        </h1>
+
+        <p class="gallery-subtitle">
+            every picture has a little story ♡
+        </p>
+
+        <div class="photo-frame">
+
+            <img
+                id="photo"
+                class="photo"
+                src="photo1.jpg"
+                alt="Memory"
+            >
+
+        </div>
+
+        <div class="photo-number">
+
+            <span>PHOTO COLLECTION ✦</span>
+
+            <span id="counter">01 / 50</span>
+
+        </div>
+
+        <div class="progress">
+            <div class="progress-fill" id="progress"></div>
+        </div>
+
+        <div class="controls">
+
+            <button class="control" onclick="previousPhoto()">
+                ❮
+            </button>
+
+            <button class="play" id="playButton" onclick="togglePlay()">
+                ▶ PLAY
+            </button>
+
+            <button class="control" onclick="nextPhoto()">
+                ❯
+            </button>
+
+        </div>
+
+        <div class="paint-sticker">
+            YOU + THESE MEMORIES = ♡
+        </div>
+
+        <br>
+
+        <button class="back-button" onclick="goBack()">
+            ← back to your card
+        </button>
+
+    </div>
+
+</section>
+
+
+<script>
+
+/* CHANGE THIS TO YOUR PHOTO COUNT */
+
+const TOTAL_PHOTOS = 50;
+const EXTENSION = "jpg";
+const SPEED = 3500;
+
+let current = 1;
+let playing = false;
+let timer = null;
+let transitionTimer = null;
+
+const opening = document.getElementById("opening");
+const gallery = document.getElementById("gallery");
+
+const photo = document.getElementById("photo");
+const counter = document.getElementById("counter");
+const progress = document.getElementById("progress");
+const playButton = document.getElementById("playButton");
+
+
+/* OPEN THE CARD */
+
+function openGallery() {
+
+    opening.classList.add("hidden");
+    gallery.classList.remove("hidden");
+
+    current = 1;
+    updateDisplay();
+    changePhoto(current);
+
+}
+
+
+/* GO BACK */
+
+function goBack() {
+
+    stopSlideshow();
+
+    gallery.classList.add("hidden");
+    opening.classList.remove("hidden");
+
+}
+
+
+/* PHOTO PATH */
+
+function getPhoto(number) {
+    return `photo${number}.${EXTENSION}`;
+}
+
+
+/* UPDATE COUNTER */
+
+function updateDisplay() {
+
+    counter.textContent =
+        String(current).padStart(2, "0") +
+        " / " +
+        String(TOTAL_PHOTOS).padStart(2, "0");
+
+    progress.style.width =
+        (current / TOTAL_PHOTOS * 100) + "%";
+
+}
+
+
+/* CHANGE PHOTO */
+
+function changePhoto(number) {
+
+    photo.classList.add("fade");
+
+    clearTimeout(transitionTimer);
+
+    const nextImage = new Image();
+
+    nextImage.onload = () => {
+
+        transitionTimer = setTimeout(() => {
+
+            photo.src = nextImage.src;
+            photo.classList.remove("fade");
+
+        }, 250);
+
+    };
+
+    nextImage.onerror = () => {
+
+        photo.classList.remove("fade");
+
+        console.error("Could not load:", getPhoto(number));
+
+    };
+
+    nextImage.src = getPhoto(number);
+
+}
+
+
+/* NEXT */
+
+function nextPhoto() {
+
+    current++;
+
+    if (current > TOTAL_PHOTOS) {
+        current = 1;
     }
-  </script>
+
+    changePhoto(current);
+    updateDisplay();
+
+}
+
+
+/* PREVIOUS */
+
+function previousPhoto() {
+
+    current--;
+
+    if (current < 1) {
+        current = TOTAL_PHOTOS;
+    }
+
+    changePhoto(current);
+    updateDisplay();
+
+}
+
+
+/* PLAY / PAUSE */
+
+function togglePlay() {
+
+    if (playing) {
+        stopSlideshow();
+    } else {
+        startSlideshow();
+    }
+
+}
+
+function startSlideshow() {
+
+    playing = true;
+
+    playButton.textContent = "Ⅱ PAUSE";
+
+    timer = setInterval(() => {
+        nextPhoto();
+    }, SPEED);
+
+}
+
+function stopSlideshow() {
+
+    playing = false;
+
+    clearInterval(timer);
+
+    playButton.textContent = "▶ PLAY";
+
+}
+
+
+/* KEYBOARD */
+
+document.addEventListener("keydown", (event) => {
+
+    if (gallery.classList.contains("hidden")) return;
+
+    if (event.key === "ArrowRight") nextPhoto();
+
+    if (event.key === "ArrowLeft") previousPhoto();
+
+    if (event.code === "Space") {
+        event.preventDefault();
+        togglePlay();
+    }
+
+});
+
+
+/* TOUCH SWIPE */
+
+let touchStart = 0;
+
+photo.addEventListener("touchstart", (event) => {
+
+    touchStart = event.changedTouches[0].screenX;
+
+}, { passive: true });
+
+photo.addEventListener("touchend", (event) => {
+
+    const touchEnd = event.changedTouches[0].screenX;
+
+    const distance = touchStart - touchEnd;
+
+    if (Math.abs(distance) > 45) {
+
+        if (distance > 0) {
+            nextPhoto();
+        } else {
+            previousPhoto();
+        }
+
+    }
+
+}, { passive: true });
+
+
+/* INITIAL PHOTO */
+
+updateDisplay();
+
+</script>
+
 </body>
 </html>
